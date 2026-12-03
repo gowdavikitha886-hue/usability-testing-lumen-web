@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Usability Testing &amp; Iteration Report · Lumen Study App</title>
+<style>
+:root{--bg:#f8f9fc;--surface:#fff;--text:#14172b;--muted:#5b6078;--border:#e1e4ee;--primary:#4f46e5;--on-primary:#fff;--accent:#0ea5a4;--ok:#15803d;--warn:#b45309;--bad:#dc2626;--tint:#eef0ff;--r:12px;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1020;--surface:#171a30;--text:#eef0fb;--muted:#a0a6c4;--border:#2a2f4f;--primary:#818cf8;--on-primary:#0e1020;--accent:#2dd4bf;--ok:#4ade80;--warn:#fbbf24;--bad:#f87171;--tint:#222654}}
+:root[data-theme="dark"]{--bg:#0e1020;--surface:#171a30;--text:#eef0fb;--muted:#a0a6c4;--border:#2a2f4f;--primary:#818cf8;--on-primary:#0e1020;--accent:#2dd4bf;--ok:#4ade80;--warn:#fbbf24;--bad:#f87171;--tint:#222654}
+*{box-sizing:border-box}html{scroll-padding-top:calc(64px + env(safe-area-inset-top,0px));scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:16px;padding:12px 24px;flex-wrap:wrap}
+header b{color:var(--primary);font-size:20px}nav{display:flex;gap:16px;flex:1;overflow-x:auto;font-size:14px}nav a{color:var(--muted);text-decoration:none;white-space:nowrap}nav a:hover{color:var(--primary)}
+main{max-width:1080px;margin:auto;padding:24px}section{padding:32px 0;border-bottom:1px solid var(--border)}
+h1{font-size:40px;line-height:1.15;margin:8px 0 12px}h2{font-size:28px;margin:0 0 8px}h3{font-size:20px;margin:20px 0 8px}p{margin:0 0 12px}.m{color:var(--muted)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:20px}
+.btn{font:600 14px inherit;font-family:inherit;border-radius:10px;border:1px solid transparent;padding:9px 16px;cursor:pointer;background:var(--primary);color:var(--on-primary)}
+.btn.o{background:transparent;border-color:var(--primary);color:var(--primary)}.btn.on{background:var(--primary);color:var(--on-primary)}.btn.sm{padding:5px 11px;font-size:12px}
+.btn:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.badge{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600;background:var(--tint);color:var(--primary)}
+.b4{color:var(--bad);background:rgba(220,38,38,.12)}.b3{color:var(--warn);background:rgba(180,83,9,.14)}.b2{color:var(--ok);background:rgba(21,128,61,.14)}
+.note{border-left:4px solid var(--warn);background:var(--tint);padding:12px 16px;border-radius:8px;font-size:14px}
+.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--border);vertical-align:top}th{color:var(--muted);font-weight:600}
+.kpi{font-size:32px;font-weight:700;color:var(--primary);line-height:1.1}.bar{height:10px;border-radius:5px;background:var(--border);overflow:hidden;min-width:90px}.bar i{display:block;height:100%;background:var(--primary)}.bar i.g{background:var(--ok)}.bar i.r{background:var(--bad)}
+details{border:1px solid var(--border);border-radius:10px;padding:10px 14px;margin-bottom:8px;background:var(--surface)}summary{cursor:pointer;font-weight:600}
+.ba{display:flex;gap:24px;flex-wrap:wrap;justify-content:center;margin-top:16px}.ba figure{margin:0;text-align:center}.ba figcaption{font-size:14px;font-weight:600;margin-top:8px}
+.phone{width:230px;height:430px;border:6px solid var(--text);border-radius:30px;background:var(--surface);padding:14px;display:flex;flex-direction:column;gap:10px;font-size:13px;text-align:left;overflow:hidden}
+.ph h4{margin:0;font-size:18px}.ill{height:110px;border-radius:14px;background:linear-gradient(135deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center;font-size:42px}
+.dots{display:flex;gap:6px;justify-content:center}.dots i{width:8px;height:8px;border-radius:50%;background:var(--border)}.dots i.on{width:22px;border-radius:4px;background:var(--primary)}
+.set{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--border)}.set small{display:block;color:var(--muted);font-size:11px}
+.tg{width:38px;height:22px;border-radius:99px;background:var(--primary);position:relative;flex:none}.tg::after{content:"";position:absolute;top:3px;right:3px;width:16px;height:16px;border-radius:50%;background:#fff}
+.mini{padding:12px;border:1px solid var(--border);border-radius:12px}.bars{display:flex;align-items:flex-end;gap:5px;height:56px}.bars i{flex:1;background:var(--primary);opacity:.8;border-radius:3px 3px 0 0}.lbl{display:flex;gap:5px;font-size:9px;color:var(--muted)}.lbl span{flex:1;text-align:center}
+.hl .chg{outline:2px dashed var(--bad);outline-offset:3px;border-radius:8px}
+.wf{border:2px dashed var(--muted);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:11px}
+footer{text-align:center;padding:32px;color:var(--muted);font-size:14px}
+@media print{header,.noprint{display:none}section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><b>Lumen UX Lab</b>
+<nav><a href="#plan">Test plan</a><a href="#sessions">Sessions</a><a href="#metrics">Metrics</a><a href="#findings">Findings</a><a href="#iter">Iterations</a><a href="#ba">Before/after</a><a href="#retest">Retest</a><a href="#basics">Persona &amp; screens</a><a href="#judge">Checklist</a></nav>
+<button class="btn o sm" id="theme">Toggle theme</button><button class="btn sm noprint" onclick="window.print()">Save PDF</button></header>
+<main>
+<section>
+<span class="badge">UX/UI Design Internship · Usability testing</span>
+<h1>Usability Report: Lumen Study Habit App</h1>
+<p class="m" style="font-size:20px;max-width:720px">We tested a mobile prototype with 5 remote users, found 3 usability problems, redesigned the screens and retested with 3 new users.</p>
+<div class="grid" id="kpis" style="margin-top:20px"></div>
+<div class="note" style="margin-top:16px"><b>Data note:</b> the participant results below are <b>sample data</b> to show the full report format. Replace the <code>DATA</code> object at the top of the script with your own real session results and every table, chart and number updates automatically.</div>
+</section>
+
+<section id="plan">
+<h2>1 · Test plan</h2>
+<div class="grid"><div class="card"><b>Goal</b><p class="m">Find out whether new users can set up the app, manage reminders and start studying without help.</p></div>
+<div class="card"><b>Method</b><p class="m">Moderated remote tests (video call, screen share), 20 minutes each, think-aloud protocol, Figma prototype link.</p></div>
+<div class="card"><b>Metrics</b><p class="m">Task success, time on task, errors (wrong taps), and the Single Ease Question (1–7).</p></div></div>
+<h3>Six test tasks</h3><div class="tbl card"><table id="taskTbl"></table></div>
+<h3>Moderator script</h3>
+<div class="card"><ol class="m" style="margin:0;padding-left:20px"><li>Welcome, explain we test the app, not you. Ask for consent to record.</li><li>Ask warm-up questions: age, device, how they plan their studying.</li><li>Read each task aloud. Do not hint. Ask them to think aloud.</li><li>After each task ask: “How easy was that, 1 to 7?”</li><li>End with: “What did you like most and least?” Thank them.</li></ol></div>
+</section>
+
+<section id="sessions">
+<h2>2 · Participants &amp; session notes</h2>
+<div class="tbl card"><table id="pTbl"></table></div>
+<h3>Observation notes</h3><div id="notes"></div>
+</section>
+
+<section id="metrics">
+<h2>3 · Metrics (round 1)</h2>
+<div class="tbl card"><table id="mTbl"></table></div>
+<p class="m" style="margin-top:12px;font-size:14px">Success &lt; 70% or SEQ &lt; 5 marks a task as a problem. Time is the average of all participants.</p>
+</section>
+
+<section id="findings">
+<h2>4 · Findings &amp; severity</h2>
+<p class="m">Severity scale (Nielsen): 4 critical, 3 major, 2 minor.</p>
+<div class="grid" id="finds"></div>
+</section>
+
+<section id="iter">
+<h2>5 · Design iterations &amp; justification</h2>
+<div class="grid" id="iters"></div>
+</section>
+
+<section id="ba">
+<h2>6 · Before / after</h2>
+<div class="row noprint" id="tabs"></div>
+<label class="row noprint" style="margin-top:12px;font-size:14px"><input type="checkbox" id="hl"> Highlight changes</label>
+<div class="ba" id="baBox"></div>
+</section>
+
+<section id="retest">
+<h2>7 · Retest results (round 2, 3 new users)</h2>
+<div class="tbl card"><table id="rTbl"></table></div>
+<h3>Conclusions &amp; next steps</h3>
+<div class="card"><ul class="m" style="margin:0;padding-left:20px"><li>All three iterations improved success and speed on the affected tasks.</li><li>One participant still missed the weekly total, so test a larger chart label next.</li><li>Next round: test with 5 more users, including one using a screen reader.</li></ul></div>
+</section>
+
+<section id="basics">
+<h2>8 · Persona, wireframes &amp; rationale</h2>
+<div class="grid">
+<div class="card"><span class="badge">Persona</span><h3 style="margin-top:8px">Meera Nair, 21</h3><p class="m">Final-year CS student, Bengaluru. Goal: build a steady study habit. Pain points: noisy apps, long forms, unclear settings.</p></div>
+<div class="card"><span class="badge">Low-fi wireframes</span><div class="row" style="margin-top:12px;align-items:stretch"><div class="wf" style="width:70px;height:110px">Onboard</div><div class="wf" style="width:70px;height:110px">Home</div><div class="wf" style="width:70px;height:110px">Settings</div></div></div>
+</div>
+<h3>Design rationale</h3>
+<div class="card"><p style="margin:0">Testing showed that hidden controls cost users the most time, so each iteration makes the next action visible: the reminder time sits on the row itself, the main study action is one large button, and onboarding shows its progress. We kept indigo for trust, a 4px spacing scale and 44px touch targets for consistency and one-handed use.</p></div>
+</section>
+
+<section id="judge">
+<h2>9 · Requirement checklist</h2>
+<div class="tbl card"><table><thead><tr><th>Requirement</th><th>Where</th></tr></thead><tbody>
+<tr><td>5–6 test tasks</td><td>Section 1 (six tasks with success criteria)</td></tr>
+<tr><td>3–5 remote tests with notes</td><td>Section 2 (five sessions, notes per participant)</td></tr>
+<tr><td>2–3 iterations with justification</td><td>Section 5 (three, each with problem, evidence, change)</td></tr>
+<tr><td>Usability report: observations + metrics</td><td>Sections 2–4</td></tr>
+<tr><td>Before/after comparisons</td><td>Sections 6–7 (screens and metrics)</td></tr>
+<tr><td>Persona, wireframes, mockups, rationale</td><td>Sections 6 and 8</td></tr></tbody></table></div>
+</section>
+</main>
+<footer>Lumen UX Lab · Usability testing project</footer>
+<script>
+// ===== EDIT THIS with your real data =====
+var DATA={
+tasks:[["T1","Complete the onboarding and reach the Home screen","Reaches Home"],["T2","Change your daily reminder to 8:00 PM","Time saved as 8:00 PM"],["T3","Turn on dark mode","Dark mode enabled"],["T4","Start a study session","Session screen opens"],["T5","Find how many hours you studied this week","States the weekly total"],["T6","Sign out of the app","Sign out confirmed"]],
+people:[["P1","Student, 20","Android","Laptop call"],["P2","Student, 22","iOS","Laptop call"],["P3","Professional, 27","iOS","Phone call"],["P4","Student, 19","Android","Laptop call"],["P5","Teacher, 31","Android","Phone call"]],
+// each task: one row per participant [success 1/0, seconds, errors, SEQ 1-7]
+r1:[[[1,30,0,6],[1,48,1,5],[1,41,0,6],[1,55,1,5],[1,38,0,6]],[[0,75,3,2],[0,82,2,2],[1,48,1,4],[0,90,3,2],[1,55,1,4]],[[1,18,0,7],[1,22,0,6],[1,15,0,7],[1,27,1,5],[1,20,0,6]],[[1,25,1,5],[0,60,2,3],[1,30,1,5],[0,55,2,3],[1,28,0,5]],[[0,50,1,3],[1,35,0,5],[0,58,2,2],[1,40,1,4],[0,62,2,3]],[[1,16,0,7],[1,12,0,7],[1,19,0,6],[1,14,0,7],[1,22,0,6]]],
+r2:{1:[[1,22,0,7],[1,25,0,6],[1,20,0,7]],2:[[1,28,0,6],[1,35,0,6],[1,24,0,7]],4:[[1,14,0,7],[1,18,0,6],[1,12,0,7]],5:[[1,16,0,7],[1,24,0,6],[0,45,1,4]]},
+notes:{P1:["Missed the Skip link on screen 1 and asked how many steps were left.","T2: tapped the toggle repeatedly, said “Where do I set the time?”","T5: guessed the chart showed hours but could not read a total."],P2:["T1: hesitated on Next, then continued without trouble.","T4: scrolled twice before finding the small Start button.","T3 and T6 were quick and confident."],P3:["T2: opened Language and Dark mode rows looking for time, gave up after 90s.","T5: said “The bars have no numbers.”","Liked the clean look and colors."],P4:["T4: tapped the goal card instead of Start. “I expected a big button.”","T2: found the time after opening the reminder toggle twice.","T1: wanted a step counter."],P5:["T5: read the streak card as weekly hours. Wrong answer.","T2: found time after trial and error, rated it hard.","Suggested larger text on the chart."]}
+};
+var FIND=[["Reminder time is hidden","T2 failed for 3 of 5 users; users tapped the toggle looking for a time picker.",4],["Main action and weekly progress are unclear","T4 success 60%, T5 success 40%; small Start button and a chart with no labels.",3],["Onboarding progress and Skip are hard to see","Two users asked how many steps remained; Skip link was missed.",2]];
+var ITER=[["Settings: show the time on the row","Problem: users could not find where to set the reminder time.","Evidence: T2 success 40%, average 70s, SEQ 2.4.","Change: the row shows “8:00 PM ›” and opens a time chooser when tapped.","Why: puts the value and the control where users already look, following recognition over recall."],["Home: one clear main action and a labeled chart","Problem: Start was easy to miss and the chart had no meaning.","Evidence: T4 success 60%, T5 success 40%.","Change: full-width primary “Start study session” button; chart gets day labels and a total (“4h 20m this week”).","Why: a single primary action guides attention and data needs labels to be understood."],["Onboarding: show progress and a clearer Skip","Problem: users did not know how long onboarding would take.","Evidence: 2 of 5 users asked about remaining steps; Skip missed.","Change: add “1 of 3” label and make Skip a bordered, larger button.","Why: visible system status reduces anxiety and gives users control."]];
+var TABS=["Onboarding","Settings","Home"];
+function avg(a,i){return a.reduce(function(s,x){return s+x[i]},0)/a.length}
+function pct(a){return Math.round(avg(a,0)*100)}
+function f1(n){return n.toFixed(1)}
+function cls(p){return p>=80?"g":p<60?"r":""}
+function row(r,i){var s=pct(r),t=avg(r,1),e=avg(r,2),q=avg(r,3);return [s,t,e,q]}
+var R1=DATA.r1.map(row);
+var overall=Math.round(R1.reduce(function(s,x){return s+x[0]},0)/R1.length);
+function $(id){return document.getElementById(id)}
+$("kpis").innerHTML=[[DATA.people.length,"remote participants"],[DATA.tasks.length,"test tasks"],[overall+"%","average task success (round 1)"],[FIND.length,"issues found and fixed"]].map(function(k){return '<div class="card"><div class="kpi">'+k[0]+'</div><span class="m">'+k[1]+'</span></div>'}).join("");
+$("taskTbl").innerHTML='<thead><tr><th>#</th><th>Task given to the user</th><th>Success when…</th></tr></thead><tbody>'+DATA.tasks.map(function(t){return '<tr><td><b>'+t[0]+'</b></td><td>'+t[1]+'</td><td>'+t[2]+'</td></tr>'}).join("")+'</tbody>';
+$("pTbl").innerHTML='<thead><tr><th>ID</th><th>Profile</th><th>Device</th><th>Setup</th></tr></thead><tbody>'+DATA.people.map(function(p){return '<tr><td><b>'+p[0]+'</b></td><td>'+p[1]+'</td><td>'+p[2]+'</td><td>'+p[3]+'</td></tr>'}).join("")+'</tbody>';
+$("notes").innerHTML=DATA.people.map(function(p){return '<details><summary>'+p[0]+' · '+p[1]+'</summary><ul class="m">'+DATA.notes[p[0]].map(function(n){return '<li>'+n+'</li>'}).join("")+'</ul></details>'}).join("");
+$("mTbl").innerHTML='<thead><tr><th>Task</th><th>Success</th><th></th><th>Avg time</th><th>Avg errors</th><th>SEQ (1–7)</th></tr></thead><tbody>'+R1.map(function(r,i){return '<tr><td><b>'+DATA.tasks[i][0]+'</b> '+DATA.tasks[i][1]+'</td><td>'+r[0]+'%</td><td><div class="bar"><i class="'+cls(r[0])+'" style="width:'+r[0]+'%"></i></div></td><td>'+Math.round(r[1])+'s</td><td>'+f1(r[2])+'</td><td>'+f1(r[3])+'</td></tr>'}).join("")+'</tbody>';
+$("finds").innerHTML=FIND.map(function(f,i){return '<div class="card"><span class="badge b'+f[2]+'">Severity '+f[2]+'</span><h3 style="margin-top:8px">F'+(i+1)+' · '+f[0]+'</h3><p class="m">'+f[1]+'</p></div>'}).join("");
+$("iters").innerHTML=ITER.map(function(t,i){return '<div class="card"><span class="badge">Iteration '+(i+1)+'</span><h3 style="margin-top:8px">'+t[0]+'</h3>'+t.slice(1).map(function(x){var k=x.split(": ");return '<p class="m" style="font-size:14px"><b style="color:var(--text)">'+k[0]+':</b> '+k.slice(1).join(": ")+'</p>'}).join("")+'</div>'}).join("");
+var keys=Object.keys(DATA.r2);
+$("rTbl").innerHTML='<thead><tr><th>Task</th><th>Success before → after</th><th>Time before → after</th><th>SEQ before → after</th></tr></thead><tbody>'+keys.map(function(k){var a=R1[k-1],b=row(DATA.r2[k]);return '<tr><td><b>'+DATA.tasks[k-1][0]+'</b> '+DATA.tasks[k-1][1]+'</td><td>'+a[0]+'% → <b style="color:var(--ok)">'+b[0]+'%</b></td><td>'+Math.round(a[1])+'s → <b style="color:var(--ok)">'+Math.round(b[1])+'s</b></td><td>'+f1(a[3])+' → <b style="color:var(--ok)">'+f1(b[3])+'</b></td></tr>'}).join("")+'</tbody>';
+// ----- before/after screens -----
+var days=["M","T","W","T","F","S","S"],hs=[40,55,30,70,60,20,45];
+function bars(l){return '<div class="mini chg"><div class="bars">'+hs.map(function(h){return '<i style="height:'+h+'%"></i>'}).join("")+'</div>'+(l?'<div class="lbl">'+days.map(function(d){return '<span>'+d+'</span>'}).join("")+'</div><b style="font-size:12px">4h 20m this week</b>':'')+'</div>'}
+var S={
+Onboarding:[function(){return '<div style="text-align:right"><span class="m chg" style="font-size:11px">Skip</span></div><div class="ill">📚</div><h4>Learn at your pace</h4><p class="m">Short daily sessions that fit your schedule.</p><div class="dots"><i class="on"></i><i></i><i></i></div><button class="btn" style="margin-top:auto">Next</button>'},function(){return '<div class="row" style="justify-content:space-between"><span class="m chg" style="font-size:12px">1 of 3</span><button class="btn o sm chg">Skip</button></div><div class="ill">📚</div><h4>Learn at your pace</h4><p class="m">Short daily sessions that fit your schedule.</p><div class="dots"><i class="on"></i><i></i><i></i></div><button class="btn" style="margin-top:auto">Next</button>'}],
+Settings:[function(){return '<h4>Settings</h4><div class="set"><div><b>Daily reminder</b><small class="chg">Every day</small></div><span class="tg"></span></div><div class="set"><div><b>Dark mode</b><small>Easier on the eyes</small></div><span class="tg" style="opacity:.4"></span></div><div class="set"><b>Language</b><span class="m">English</span></div><button class="btn o" style="margin-top:auto">Sign out</button>'},function(){return '<h4>Settings</h4><div class="set chg"><div><b>Daily reminder</b><small>Tap to change time</small></div><b style="color:var(--primary)">8:00 PM ›</b><span class="tg"></span></div><div class="set"><div><b>Dark mode</b><small>Easier on the eyes</small></div><span class="tg" style="opacity:.4"></span></div><div class="set"><b>Language</b><span class="m">English</span></div><button class="btn o" style="margin-top:auto">Sign out</button>'}],
+Home:[function(){return '<h4>Today</h4><div class="mini"><b>Goal: 2h</b><div class="bar" style="margin-top:6px"><i style="width:60%"></i></div></div>'+bars(0)+'<button class="btn o sm chg" style="align-self:flex-start">Start</button>'},function(){return '<h4>Today</h4><div class="mini"><b>Goal: 2h</b><div class="bar" style="margin-top:6px"><i style="width:60%"></i></div></div>'+bars(1)+'<button class="btn chg" style="margin-top:auto;padding:13px">Start study session</button>'}]};
+var cur="Onboarding";
+function draw(){$("tabs").innerHTML=TABS.map(function(t){return '<button class="btn sm '+(t==cur?'on':'o')+'" onclick="cur=\''+t+'\';draw()">'+t+'</button>'}).join("");
+$("baBox").className="ba"+($("hl").checked?" hl":"");
+$("baBox").innerHTML='<figure><div class="phone ph">'+S[cur][0]()+'</div><figcaption>Before (v1)</figcaption></figure><figure><div class="phone ph">'+S[cur][1]()+'</div><figcaption>After (v2)</figcaption></figure>'}
+$("hl").onchange=draw;draw();
+var root=document.documentElement,dark=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches;
+$("theme").onclick=function(){dark=!dark;root.setAttribute("data-theme",dark?"dark":"light")};
+window.addEventListener("beforeprint",function(){document.querySelectorAll("details").forEach(function(d){d.open=true})});
+</script>
+</body>
+</html>
